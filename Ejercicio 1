@@ -1,0 +1,46 @@
+public class OrdenamientoBurbuja {
+
+    public static void main(String[] args) {
+
+        Scanner entrada = new Scanner(System.in);
+
+        // Solicitar cantidad de elementos
+        System.out.print("¿Cuántos números deseas ingresar?: ");
+        int cantidad = entrada.nextInt();
+
+        // Crear arreglo
+        int[] numeros = new int[cantidad];
+
+        // Llenar arreglo
+        System.out.println("\nIngresa los números:");
+
+        for (int i = 0; i < cantidad; i++) {
+            System.out.print("Número " + (i + 1) + ": ");
+            numeros[i] = entrada.nextInt();
+        }
+
+        // Método burbuja
+        for (int i = 0; i < cantidad - 1; i++) {
+
+            for (int j = 0; j < cantidad - 1 - i; j++) {
+
+                if (numeros[j] > numeros[j + 1]) {
+
+                    // Intercambio de valores
+                    int auxiliar = numeros[j];
+                    numeros[j] = numeros[j + 1];
+                    numeros[j + 1] = auxiliar;
+                }
+            }
+        }
+
+        // Mostrar arreglo ordenado
+        System.out.println("\nArreglo ordenado de forma ascendente:");
+
+        for (int i = 0; i < cantidad; i++) {
+            System.out.print(numeros[i] + " ");
+        }
+
+        entrada.close();
+    }
+}
